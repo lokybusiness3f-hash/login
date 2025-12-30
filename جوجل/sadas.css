@@ -1,0 +1,142 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #000;
+    color: #e8eaed;
+    font-family: 'Roboto', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.card {
+    width: 360px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateX(100%); /* افتراضيا خارج الشاشة يمين */
+    transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+.card.active {
+    opacity: 1;
+    transform: translateX(0); /* داخل الشاشة */
+    pointer-events: all;
+}
+
+/* لما نخرج الصفحة لليسار */
+.card.exit-left {
+    transform: translateX(-100%);
+    opacity: 0;
+}
+
+
+/* المحتوى العلوي ياخد مساحته الطبيعية + يبعد شوية من أعلى الشاشة */
+.content-top {
+    flex: 0 0 auto;
+    padding-top: 60px; /* مسافة من أعلى الصفحة */
+}
+
+
+/* الفوتر (زر Next فقط أسفل الصفحة) */
+.footer.bottom {
+    margin-top: auto;             /* يدفعه لتحت */
+    padding-bottom: 20px;
+    display: flex;
+    justify-content: flex-end;    /* لو عايز الزر على اليمين */
+}
+
+/* LOGO */
+.logo {
+    width: 92px;
+    margin-bottom: 20px;
+}
+
+/* TEXT */
+h1 {
+    font-size: 24px;
+    font-weight: 400;
+    margin-bottom: 12px;
+}
+
+.subtitle, .email {
+    font-size: 14px;
+    color: #9aa0a6;
+}
+
+.email {
+    margin-bottom: 30px;
+}
+
+/* INPUT */
+input {
+    width: 100%;
+    padding: 13px;
+    margin-top: 25px;
+    background: transparent;
+    border: 1px solid #5f6368;
+    border-radius: 4px;
+    color: #e8eaed;
+    font-size: 16px;
+}
+
+input:focus {
+    outline: none;
+    border-color: #8ab4f8;
+}
+
+/* LINKS */
+.link {
+    color: #8ab4f8;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.link.small {
+    display: inline-block;
+    margin-top: 10px;
+}
+
+/* BUTTON */
+button {
+    background: #8ab4f8;
+    color: #000;
+    border: none;
+    padding: 9px 24px;
+    font-size: 14px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #a8c7fa;
+}
+
+/* HEADER CENTER */
+.header-center {
+    text-align: center;
+}
+
+.header-center .logo {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* RESPONSIVE */
+@media (max-width: 400px) {
+    .card {
+        width: 90%;
+    }
+}
+
+
+
+
+
